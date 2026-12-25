@@ -1,0 +1,9 @@
+node_modules/
+.browser/
+.env
+screenshots/
+
+# Real participant profiles stay local
+ryan-profile.md
+profile.local.md
+*.local.md

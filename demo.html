@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Ryan Bot — Local Test Survey</title>
+<style>body{font-family:system-ui;max-width:680px;margin:48px auto;padding:24px;background:#f4f5f7;color:#182330}main{background:white;padding:28px;border-radius:16px}label{display:block;padding:12px}fieldset{margin:24px 0;border:1px solid #c9d1d9;border-radius:8px}button{background:#1461c0;color:white;padding:12px 20px;border:0;border-radius:8px;font-size:16px}textarea{width:95%;height:100px}select{padding:10px}</style></head>
+<body><main><h1>Local profile automation test</h1><form id="survey">
+<section id="one"><h2>Page 1: Consumer profile</h2>
+<fieldset><legend>How often do you drink whiskey at home?</legend>
+<label><input type="radio" name="freq" value="daily" required> Daily</label>
+<label><input type="radio" name="freq" value="weekly"> About once a week</label>
+<label><input type="radio" name="freq" value="monthly"> About once a month</label>
+<label><input type="radio" name="freq" value="none"> Never</label></fieldset>
+<fieldset><legend>Which brands would you buy in the future? Select all that apply.</legend>
+<label><input type="checkbox" name="brands" value="balvenie"> The Balvenie</label>
+<label><input type="checkbox" name="brands" value="macallan"> The Macallan</label>
+<label><input type="checkbox" name="brands" value="glenfiddich"> Glenfiddich</label>
+<label><input type="checkbox" name="brands" value="suntory"> Suntory</label>
+<label><input type="checkbox" name="brands" value="kavalan"> Kavalan</label>
+<label><input type="checkbox" name="brands" value="other"> Other</label></fieldset>
+<button type="button" id="next">Next</button></section>
+<section id="two" hidden><h2>Page 2: Recent purchase</h2>
+<fieldset><legend>Where did you purchase The Balvenie 14Y Caribbean Cask?</legend>
+<label for="channel">Purchase channel</label><select id="channel"><option value="">Choose...</option><option value="warehouse">Warehouse store</option><option value="department">Department store</option><option value="bar">Bar</option></select></fieldset>
+<fieldset><legend>Why did you choose this bottle?</legend><label for="why">Your response</label><textarea id="why" placeholder="Write your answer"></textarea></fieldset>
+<button type="button" id="submit">Finish demo</button></section>
+<section id="done" hidden><h2>Demo complete</h2><pre id="result"></pre></section>
+</form></main><script>
+document.querySelector('#next').onclick=()=>{if(!document.querySelector('input[name=freq]:checked'))return;document.querySelector('#one').hidden=true;document.querySelector('#two').hidden=false;window.scrollTo(0,0)};
+document.querySelector('#submit').onclick=()=>{const data={frequency:document.querySelector('input[name=freq]:checked').value,brands:[...document.querySelectorAll('input[name=brands]:checked')].map(e=>e.value),channel:document.querySelector('#channel').value,response:document.querySelector('#why').value};document.querySelector('#two').hidden=true;document.querySelector('#done').hidden=false;document.querySelector('#result').textContent=JSON.stringify(data,null,2)};
+</script></body></html>

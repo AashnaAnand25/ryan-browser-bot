@@ -1,0 +1,13 @@
+{
+  "name": "ryan-browser-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node bot.mjs",
+    "demo": "node bot.mjs --demo --auto",
+    "test": "node --test test.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "playwright": "1.62.1" }
+}
